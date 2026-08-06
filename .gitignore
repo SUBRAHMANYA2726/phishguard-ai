@@ -1,0 +1,294 @@
+# =============================================================================
+# PhishGuard AI – .gitignore
+# =============================================================================
+
+# -----------------------------------------------
+# Python
+# -----------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# -----------------------------------------------
+# Virtual Environments
+# -----------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+.conda/
+conda-env/
+
+# -----------------------------------------------
+# Python Testing & Coverage
+# -----------------------------------------------
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+*.py,cover
+.hypothesis/
+nosetests.xml
+test-results.xml
+junit.xml
+
+# -----------------------------------------------
+# Jupyter Notebooks
+# -----------------------------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# -----------------------------------------------
+# ML Model Artifacts & Datasets
+# -----------------------------------------------
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pb
+models/*.joblib
+models/*.pkl
+backend/model.joblib
+dataset/*.csv
+dataset/*.json
+dataset/*.tsv
+dataset/*.parquet
+
+# -----------------------------------------------
+# Node.js / React / Vite
+# -----------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.npm
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+dist/
+dist-ssr/
+*.local
+.cache/
+
+# -----------------------------------------------
+# Build Outputs
+# -----------------------------------------------
+build/
+out/
+.next/
+.nuxt/
+.output/
+.nitro/
+.svelte-kit/
+
+# -----------------------------------------------
+# Environment & Secrets
+# -----------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+secrets/
+.secrets/
+config/secrets.yml
+credentials.json
+service-account.json
+gcloud-credentials.json
+
+# -----------------------------------------------
+# Logs
+# -----------------------------------------------
+logs/
+*.log
+*.log.*
+log/
+npm-debug.log
+yarn-debug.log
+flask.log
+gunicorn.log
+access.log
+error.log
+combined.log
+
+# -----------------------------------------------
+# Uploads & Generated Reports
+# -----------------------------------------------
+uploads/
+!uploads/.gitkeep
+reports/*.pdf
+reports/*.csv
+reports/*.html
+reports/*.json
+!reports/.gitkeep
+
+# -----------------------------------------------
+# Databases
+# -----------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.sql.bak
+*.mdb
+*.accdb
+instance/
+db.json
+
+# -----------------------------------------------
+# Docker Volumes
+# -----------------------------------------------
+.docker/
+
+# -----------------------------------------------
+# IDE & Editor Files
+# -----------------------------------------------
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# JetBrains (PyCharm, IntelliJ, WebStorm)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+\#*\#
+.\#*
+.emacs.desktop
+.emacs.desktop.lock
+
+# -----------------------------------------------
+# OS Files
+# -----------------------------------------------
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+.AppleDouble
+.LSOverride
+Icon
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# -----------------------------------------------
+# Temporary Files
+# -----------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+
+# -----------------------------------------------
+# Type Checking
+# -----------------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# -----------------------------------------------
+# Pre-commit & Hooks
+# -----------------------------------------------
+.pre-commit-cache/
+
+# -----------------------------------------------
+# Documentation Build
+# -----------------------------------------------
+docs/_build/
+docs/build/
+site/
+
+# -----------------------------------------------
+# Package Lock (keep for deterministic installs)
+# -----------------------------------------------
+# Uncomment to ignore if not needed:
+# package-lock.json

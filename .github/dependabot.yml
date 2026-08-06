@@ -1,0 +1,89 @@
+# =============================================================================
+# Dependabot Configuration – PhishGuard AI
+# Automatically opens PRs to keep dependencies up to date
+# =============================================================================
+
+version: 2
+
+updates:
+  # -----------------------------------------------
+  # Python (pip) – Backend Dependencies
+  # -----------------------------------------------
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "SUBRAHMANYA2726"
+    assignees:
+      - "SUBRAHMANYA2726"
+    labels:
+      - "dependencies"
+      - "python"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    ignore:
+      # Pin these manually for stability
+      - dependency-name: "scikit-learn"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "numpy"
+        update-types: ["version-update:semver-major"]
+
+  # -----------------------------------------------
+  # npm – Frontend Dependencies
+  # -----------------------------------------------
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Kolkata"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "SUBRAHMANYA2726"
+    assignees:
+      - "SUBRAHMANYA2726"
+    labels:
+      - "dependencies"
+      - "javascript"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    groups:
+      react-packages:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+      vite-ecosystem:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+      chart-packages:
+        patterns:
+          - "chart.js"
+          - "react-chartjs-2"
+
+  # -----------------------------------------------
+  # GitHub Actions – CI Workflow Dependencies
+  # -----------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    reviewers:
+      - "SUBRAHMANYA2726"
+    labels:
+      - "dependencies"
+      - "ci/cd"
+      - "automated"
+    commit-message:
+      prefix: "ci(deps)"

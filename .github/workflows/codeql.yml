@@ -1,0 +1,90 @@
+# =============================================================================
+# PhishGuard AI – GitHub Advanced Security: CodeQL Analysis
+# Performs static application security testing (SAST)
+# =============================================================================
+
+name: 🔐 CodeQL Security Analysis
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run every Monday at 8:00 AM UTC
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    name: 🔐 CodeQL – ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript]
+        # Python → backend/
+        # JavaScript → src/ (React frontend)
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: +security-extended,security-and-quality
+          config: |
+            paths-ignore:
+              - node_modules
+              - dist
+              - build
+              - venv
+              - .venv
+              - "**/*.test.js"
+              - "**/*.test.jsx"
+
+      - name: 🐍 Set up Python (for Python analysis)
+        if: matrix.language == 'python'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 📦 Install Python dependencies (for Python analysis)
+        if: matrix.language == 'python'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 🟢 Set up Node.js (for JavaScript analysis)
+        if: matrix.language == 'javascript'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: 📦 Install npm dependencies (for JavaScript analysis)
+        if: matrix.language == 'javascript'
+        run: npm ci
+
+      - name: 🏗️ Auto-build
+        uses: github/codeql-action/autobuild@v3
+
+      - name: 🔐 Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"
+          output: sarif-results
+
+      - name: 📤 Upload SARIF results
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: sarif-results

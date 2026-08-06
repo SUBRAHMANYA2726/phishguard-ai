@@ -1,0 +1,106 @@
+# PhishGuard AI – Pre-commit Hooks Configuration
+# See: https://pre-commit.com
+
+repos:
+  # -----------------------------------------------
+  # General Checks
+  # -----------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+        args: ["--unsafe"]
+      - id: check-json
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md"]
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: no-commit-to-branch
+        args: ["--branch", "main"]
+
+  # -----------------------------------------------
+  # Python: Black Formatter
+  # -----------------------------------------------
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+        language_version: python3.11
+        args: ["--line-length=100"]
+        files: ^backend/
+
+  # -----------------------------------------------
+  # Python: isort Import Sorter
+  # -----------------------------------------------
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: ["--profile=black", "--line-length=100"]
+        files: ^backend/
+
+  # -----------------------------------------------
+  # Python: Flake8 Linter
+  # -----------------------------------------------
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.1.0
+    hooks:
+      - id: flake8
+        args: ["--max-line-length=100", "--ignore=E302,W503,E501"]
+        files: ^backend/
+
+  # -----------------------------------------------
+  # JavaScript: ESLint
+  # -----------------------------------------------
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v8.56.0
+    hooks:
+      - id: eslint
+        files: \.(js|jsx)$
+        types: [file]
+        additional_dependencies:
+          - eslint@8.56.0
+          - eslint-plugin-react@7.34.0
+          - eslint-plugin-react-hooks@4.6.0
+
+  # -----------------------------------------------
+  # Prettier: JavaScript/CSS/Markdown formatter
+  # -----------------------------------------------
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.2.5
+    hooks:
+      - id: prettier
+        files: \.(js|jsx|css|md|json|yml)$
+        exclude: ^(node_modules|dist|build)/
+
+  # -----------------------------------------------
+  # Markdown Lint
+  # -----------------------------------------------
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.41.0
+    hooks:
+      - id: markdownlint
+        args: ["--disable", "MD013", "MD033", "MD041", "MD024"]
+
+  # -----------------------------------------------
+  # Secrets Detection
+  # -----------------------------------------------
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: >
+          (?x)^(
+            \.env\.example|
+            CHANGELOG\.md|
+            README\.md
+          )$

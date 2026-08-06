@@ -1,0 +1,51 @@
+# =============================================================================
+# PhishGuard AI – GitHub Labels Configuration
+# =============================================================================
+
+- name: "bug"
+  color: "d73a4a"
+  description: "Something isn't working as expected"
+
+- name: "enhancement"
+  color: "a2eeef"
+  description: "New feature or request"
+
+- name: "documentation"
+  color: "0075ca"
+  description: "Improvements or additions to documentation"
+
+- name: "good first issue"
+  color: "7057ff"
+  description: "Good for newcomers to pick up"
+
+- name: "help wanted"
+  color: "008672"
+  description: "Extra attention or assistance requested"
+
+- name: "ml-model"
+  color: "bfd4f2"
+  description: "Improvements or updates related to Scikit-Learn pipelines"
+
+- name: "security"
+  color: "e11d21"
+  description: "Vulnerability disclosures or security-related features"
+
+- name: "performance"
+  color: "c5def5"
+  description: "Improvements to response times, RAM footprint, or model size"
+
+- name: "duplicate"
+  color: "cfd3d7"
+  description: "This issue or PR already exists"
+
+- name: "invalid"
+  color: "e6e6e6"
+  description: "This doesn't seem right or is spam"
+
+- name: "wontfix"
+  color: "ffffff"
+  description: "This will not be worked on"
+
+- name: "dependencies"
+  color: "0366d6"
+  description: "Automated package dependency updates"

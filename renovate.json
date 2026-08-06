@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":separateMajorReleases",
+    ":combinePatchMinorReleases"
+  ],
+  "labels": ["dependencies", "automated"],
+  "assignees": ["SUBRAHMANYA2726"],
+  "packageRules": [
+    {
+      "matchPackagePatterns": ["react", "react-dom"],
+      "groupName": "react-packages"
+    },
+    {
+      "matchPackagePatterns": ["vite", "eslint"],
+      "groupName": "build-tools"
+    },
+    {
+      "matchPackagePatterns": ["scikit-learn", "numpy", "pandas"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "timezone": "Asia/Kolkata",
+  "dependencyDashboard": true
+}

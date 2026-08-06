@@ -1,0 +1,76 @@
+# =============================================================================
+# PhishGuard AI – .gitattributes
+# Ensures consistent line endings and file handling across all platforms
+# =============================================================================
+
+# ---------------------------------------------------------
+# Default behavior: auto line ending normalization
+# ---------------------------------------------------------
+* text=auto eol=lf
+
+# ---------------------------------------------------------
+# Explicitly text files (force LF)
+# ---------------------------------------------------------
+*.py     text eol=lf
+*.js     text eol=lf
+*.jsx    text eol=lf
+*.ts     text eol=lf
+*.tsx    text eol=lf
+*.html   text eol=lf
+*.css    text eol=lf
+*.scss   text eol=lf
+*.json   text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.md     text eol=lf
+*.txt    text eol=lf
+*.sh     text eol=lf
+*.env    text eol=lf
+*.toml   text eol=lf
+*.cfg    text eol=lf
+*.ini    text eol=lf
+
+# ---------------------------------------------------------
+# Windows batch files (force CRLF)
+# ---------------------------------------------------------
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.ps1    text eol=crlf
+
+# ---------------------------------------------------------
+# Binary files – do NOT change line endings
+# ---------------------------------------------------------
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.svg    binary
+*.webp   binary
+*.pdf    binary
+*.pkl    binary
+*.joblib binary
+*.h5     binary
+*.pt     binary
+*.pth    binary
+*.onnx   binary
+*.zip    binary
+*.tar    binary
+*.gz     binary
+*.woff   binary
+*.woff2  binary
+*.eot    binary
+*.ttf    binary
+*.otf    binary
+
+# ---------------------------------------------------------
+# GitHub Linguist overrides (language detection)
+# ---------------------------------------------------------
+*.md  linguist-documentation
+*.txt linguist-documentation
+docs/** linguist-documentation
+screenshots/** linguist-documentation
+assets/** linguist-vendored
+node_modules/** linguist-vendored
+dist/** linguist-generated
+build/** linguist-generated

@@ -1,0 +1,36 @@
+# Global code owners for PhishGuard AI
+# These users are automatically requested for review on all PRs
+# See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# =============================================================================
+# Default Owner – Review required on all files
+# =============================================================================
+* @SUBRAHMANYA2726
+
+# =============================================================================
+# Component-specific Owners
+# =============================================================================
+
+# ML Model & Backend
+/backend/ @SUBRAHMANYA2726
+/backend/phishing_detector.py @SUBRAHMANYA2726
+/backend/app.py @SUBRAHMANYA2726
+/requirements.txt @SUBRAHMANYA2726
+
+# Frontend
+/src/ @SUBRAHMANYA2726
+/package.json @SUBRAHMANYA2726
+/vite.config.js @SUBRAHMANYA2726
+
+# DevOps & Infrastructure
+/Dockerfile @SUBRAHMANYA2726
+/docker-compose.yml @SUBRAHMANYA2726
+/.github/workflows/ @SUBRAHMANYA2726
+
+# Documentation
+/docs/ @SUBRAHMANYA2726
+/README.md @SUBRAHMANYA2726
+/CHANGELOG.md @SUBRAHMANYA2726
+
+# Security Policy
+/SECURITY.md @SUBRAHMANYA2726
