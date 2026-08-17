@@ -15,7 +15,7 @@ Werkzeug==3.1.8
 # Machine Learning – Scikit-Learn Stack
 # -----------------------------------------------
 scikit-learn==1.9.0
-numpy==2.5.1
+numpy==2.5.2
 pandas==3.0.5
 scipy==1.18.0
 
